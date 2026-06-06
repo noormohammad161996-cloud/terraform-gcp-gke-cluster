@@ -1,10 +1,19 @@
-# Terraform GCP GKE Cluster
+# Terraform on Google Cloud Platform (GCP)
 
 ## Project Overview
 
-This project demonstrates how to provision and manage a Google Kubernetes Engine (GKE) cluster on Google Cloud Platform (GCP) using Terraform. The infrastructure is defined as code (IaC), enabling automated, repeatable, and scalable cloud resource provisioning.
+This repository contains multiple hands-on Terraform projects built on Google Cloud Platform (GCP) as part of my DevOps learning journey.
 
-The project creates a Kubernetes cluster along with a managed node pool that can be used for deploying containerized applications.
+The projects demonstrate Infrastructure as Code (IaC) concepts including:
+
+* Terraform Providers
+* Variables
+* Outputs
+* Resource Creation
+* State Management
+* Plan, Apply, and Destroy Lifecycle
+* Google Kubernetes Engine (GKE)
+* Google Compute Engine (GCE)
 
 ---
 
@@ -13,82 +22,127 @@ The project creates a Kubernetes cluster along with a managed node pool that can
 * Terraform
 * Google Cloud Platform (GCP)
 * Google Kubernetes Engine (GKE)
+* Google Compute Engine (GCE)
 * Kubernetes
 * Google Cloud CLI (gcloud)
 * Ubuntu (WSL)
+* Git & GitHub
 
 ---
 
-## Project Architecture
-
-Terraform → Google Cloud Provider → GKE Cluster → Node Pool → Kubernetes Workloads
-
----
-
-## Prerequisites
-
-Before running this project, ensure the following are installed and configured:
-
-* Terraform
-* Google Cloud SDK (gcloud CLI)
-* kubectl
-* Google Cloud Account
-* GCP Project with billing enabled
-* Application Default Credentials (ADC) configured
-
----
-
-## Project Structure
+## Repository Structure
 
 ```text
-terraform-gke-lab/
+terraform-gcp-gke-cluster/
 │
-├── main.tf
-├── variables.tf
-├── outputs.tf
-├── terraform.tfvars
-├── .terraform.lock.hcl
-└── README.md
+├── gke-cluster/
+│   ├── main.tf
+│   ├── variables.tf
+│   ├── outputs.tf
+│   └── terraform.tfvars
+│
+├── vm-practice/
+│   ├── main.tf
+│   ├── variables.tf
+│   ├── outputs.tf
+│   └── terraform.tfvars
+│
+├── README.md
+└── .gitignore
 ```
 
 ---
 
-## Terraform Configuration Files
+# Project 1: Google Kubernetes Engine (GKE) Cluster
 
-### main.tf
+## Description
 
-Contains:
+This project provisions a Google Kubernetes Engine (GKE) cluster using Terraform.
 
-* Google Provider Configuration
-* GKE Cluster Resource
-* Node Pool Resource
+### Resources Created
 
-### variables.tf
+* GKE Cluster
+* Node Pool
+* Kubernetes Worker Nodes
 
-Contains input variables:
+### Input Variables
 
 * project_id
 * region
 * zone
 * cluster_name
+* node_count
+* machine_type
 
-### terraform.tfvars
+### Outputs
 
-Contains actual values used by Terraform:
+* cluster_name
+* cluster_endpoint
 
-```hcl
-project_id   = "noor-devops-project-497909"
-region       = "asia-south1"
-zone         = "asia-south1-a"
-cluster_name = "noor-gke-cluster"
+### Commands Used
+
+```bash
+terraform init
+terraform validate
+terraform plan
+terraform apply
+terraform output
+terraform destroy
 ```
 
-### outputs.tf
+### Example Output
 
-Displays:
+```text
+cluster_name     = "noor-gke-cluster"
+cluster_endpoint = "35.xxx.xxx.xxx"
+```
 
-* Cluster Name
-* Cluster Endpoint
+---
+
+# Project 2: Google Compute Engine VM Practice
+
+## Description
+
+This project demonstrates Terraform Variables, Outputs, and complete Infrastructure Lifecycle Management by creating a Google Compute Engine Virtual Machine.
+
+### Resources Created
+
+* Compute Engine VM
+* Default VPC Network
+* Public IP Address
+
+### Variables Used
+
+```hcl
+variable "vm_name" {}
+variable "machine_type" {}
+```
+
+### Outputs Used
+
+```hcl
+output "vm_name" {}
+output "vm_id" {}
+output "machine_type" {}
+```
+
+### Terraform Lifecycle Demonstrated
+
+```bash
+terraform init
+terraform validate
+terraform plan
+terraform apply
+terraform output
+terraform destroy
+```
+
+### Example Output
+
+```text
+vm_name      = "terraform-practice-vm"
+machine_type = "e2-micro"
+```
 
 ---
 
@@ -100,13 +154,13 @@ Login to Google Cloud:
 gcloud auth login
 ```
 
-Configure Application Default Credentials:
+Configure Application Default Credentials (ADC):
 
 ```bash
 gcloud auth application-default login
 ```
 
-Set active project:
+Set Active Project:
 
 ```bash
 gcloud config set project noor-devops-project-497909
@@ -114,120 +168,35 @@ gcloud config set project noor-devops-project-497909
 
 ---
 
-## Initialize Terraform
+## Skills Demonstrated
 
-```bash
-terraform init
-```
-
----
-
-## Validate Configuration
-
-```bash
-terraform validate
-```
-
----
-
-## Review Execution Plan
-
-```bash
-terraform plan
-```
-
----
-
-## Deploy Infrastructure
-
-```bash
-terraform apply
-```
-
-Type:
-
-```text
-yes
-```
-
-when prompted.
-
----
-
-## Verify GKE Cluster
-
-List available clusters:
-
-```bash
-gcloud container clusters list
-```
-
-Example Output:
-
-```text
-NAME              LOCATION
-noor-gke-cluster  asia-south1-a
-```
-
----
-
-## Project Outputs
-
-Example:
-
-```text
-cluster_name = "noor-gke-cluster"
-cluster_endpoint = "35.xxx.xxx.xxx"
-```
-
----
-
-## Resources Created
-
-### GKE Cluster
-
-```text
-noor-gke-cluster
-```
-
-### Node Pool
-
-```text
-node-pool
-```
-
-### Machine Type
-
-```text
-e2-medium
-```
-
-### Region
-
-```text
-asia-south1
-```
-
-### Zone
-
-```text
-asia-south1-a
-```
+* Infrastructure as Code (IaC)
+* Terraform Fundamentals
+* Terraform Variables
+* Terraform Outputs
+* Terraform State Management
+* Terraform Resource Lifecycle
+* Google Cloud Platform (GCP)
+* Google Kubernetes Engine (GKE)
+* Google Compute Engine (GCE)
+* Kubernetes Infrastructure Provisioning
+* Git & GitHub Version Control
 
 ---
 
 ## Learning Outcomes
 
-Through this project, I gained hands-on experience with:
+Through these projects, I gained hands-on experience with:
 
-* Infrastructure as Code (IaC)
+* Terraform Configuration Language (HCL)
 * Terraform Providers
-* Terraform State Management
-* Google Cloud Platform (GCP)
-* Google Kubernetes Engine (GKE)
+* Variables and Outputs
+* Resource Creation and Destruction
+* Google Cloud Authentication (ADC)
 * Kubernetes Infrastructure Deployment
-* Authentication using Application Default Credentials (ADC)
-* Terraform Planning and Provisioning Workflow
+* Compute Engine VM Provisioning
+* Infrastructure Automation
+* GitHub Project Management
 
 ---
 
@@ -245,7 +214,21 @@ Type:
 yes
 ```
 
-to remove all created resources.
+when prompted.
+
+---
+
+## Future Enhancements
+
+* Terraform Modules
+* Remote State using GCS Bucket
+* Kubernetes Namespace Deployment
+* Kubernetes Deployment Resource
+* Kubernetes Service Resource
+* Helm Provider Integration
+* NGINX Deployment on GKE
+* CI/CD Pipeline Integration
+* Monitoring and Logging Setup
 
 ---
 
@@ -253,18 +236,6 @@ to remove all created resources.
 
 **Noor Mohammad**
 
-DevOps Engineer | Terraform | AWS | GCP | Docker | Kubernetes | Jenkins | Linux
+DevOps Engineer | AWS | GCP | Terraform | Docker | Kubernetes | Jenkins | Linux
 
 GitHub: https://github.com/noormohammad161996-cloud
-
----
-
-## Future Enhancements
-
-* Kubernetes Namespace Deployment using Terraform
-* Kubernetes Deployment Resource
-* Kubernetes Service Resource
-* Helm Provider Integration
-* NGINX Application Deployment
-* CI/CD Pipeline Integration
-* Monitoring and Logging Setup

@@ -5,3 +5,11 @@ output "cluster_name" {
 output "cluster_endpoint" {
   value = google_container_cluster.primary.endpoint
 }
+
+output "node_pool_name" {
+  value = google_container_node_pool.primary_nodes.name
+}
+
+output "machine_type" {
+  value = var.machine_type
+}
